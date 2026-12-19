@@ -1,0 +1,41 @@
+{
+  // == Tinymist：先打开 01_写作区/main.typ 启动整书预览，再编辑任一章节 → 实时整书预览 ================
+  // 预览与 `typst compile --root . 01_写作区/main.typ <out>` 走同一份源码、同一引擎；
+  // 导出 PDF 交给命令行（exportPdf: never），编辑器保存不会产生额外的中间 PDF。
+  // 仅使用已安装 Tinymist 0.15.14 扩展 package.json 中存在的设置项。
+
+  // 工作区根 = Typst root：--root .，与命令行编译一致。
+  "tinymist.rootPath": "${workspaceFolder}",
+
+  // 整书默认入口（相对 rootPath；typstExtraArgs 是 argv 数组，末项为入口文件）。
+  // 注意：实测 0.15.14 中它只是语言服务的默认入口，并非硬锁定；预览任务始终编译
+  // “启动预览时活动编辑器”的文件。请先打开 01_写作区/main.typ 再启动预览（Ctrl+K V
+  // 或命令 `Typst Preview: Preview Opened File`），之后编辑任一被 include 的章节
+  // 都会重编整本 main.typ 并同步预览。若从章节直接启动预览，只会编译该章节。
+  // 需要硬锁可手动执行 `Typst Pin Main`（tinymist.pinMainToCurrent），但不跨会话保存。
+  "tinymist.typstExtraArgs": ["01_写作区/main.typ"],
+  "tinymist.projectResolution": "singleFile",
+
+  // 不自动导出 PDF；输入时刷新预览（Typst 增量编译，毫秒级），光标/选择变化时反向定位预览。
+  "tinymist.exportPdf": "never",
+  "tinymist.preview.refresh": "onType",
+  "tinymist.preview.scrollSync": "onSelectionChange",
+  "tinymist.preview.partialRendering": false,
+  "tinymist.preview.invertColors": "never",
+
+  // 浏览器预览请用命令面板：`Tinymist: Browsing Preview` / `Typst Preview: Preview Opened File in Browser`
+  // （本版本的扩展没有 `tinymist.preview.browsing` 设置项，不要写入 settings）。
+
+  // == 打开 01_写作区/main.typ 时可用的编辑体验 ==================================
+  "[typst]": {
+    "editor.wordWrap": "on",
+    "editor.rulers": [110],
+    "editor.formatOnSave": false
+  },
+  "files.associations": {
+    "*.typ": "typst"
+  },
+  "files.exclude": {
+    "**/.git": true
+  }
+}

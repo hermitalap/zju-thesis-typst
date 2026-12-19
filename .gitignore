@@ -1,0 +1,43 @@
+# ── 输出成品：主论文与书脊 PDF 由 `typst compile` 生成，不入库 ──────────────────
+02_输出成品/*.pdf
+02_输出成品/*.tmp
+
+# ── Tinymist / Typst 本地产物与缓存 ──────────────────────────────────────────
+.tinymist/
+typst-cache/
+.cache/
+*.pdf.tmp
+*.folio-strip.tmp
+
+# ── Python（仅开发 QA 脚本使用；论文编译不依赖 Python）──────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# ── 第二阶段发行产物：可由 tools/build_release.py 从干净提交重建，不入库 ─────────
+release/
+.release.staging-*/
+.release.backup-*/
+
+# ── 截图走查产物（--capture）：仅留供人工核验，不进发行包、不入库 ───────────────
+artifacts/
+
+# ── 编辑器 / 系统临时文件 ────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+.vscode/*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ── 公开仓库清理 / 本地杂项（不入库）────────────────────────────────────────────
+.trash/
+.agent/
+release/
+artifacts/
+/浙大论文助手.exe
+/02_输出成品/*.pdf
+gui/target/
+*.zip

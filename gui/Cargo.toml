@@ -1,0 +1,45 @@
+[package]
+name = "zju-thesis-assistant"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+description = "浙江大学学位论文助手 — 纯 Typst 一键编译出版与安全版本管理（Rust + eframe 0.38 glow）"
+# 把 assets/app_icon.rc 编译成 .res 链接进 exe（纯标准库，找不到 rc.exe 时只告警）。
+build = "build.rs"
+
+# ---------------------------------------------------------------------------
+# 渲染后端（对照已解析的 eframe 0.38.0 源码确认）：
+#
+#   * eframe 默认特性会启用 wgpu；本项目只需要 Windows OpenGL（glow）后端，
+#     因此 `default-features = false` 并显式列回基础特性；
+#   * `accesskit` 让 egui 控件树暴露给 Windows UI Automation；
+#   * `system_fonts` 允许运行时从 C:\Windows\Fonts 读取本机字体（不内嵌专有字体）。
+# ---------------------------------------------------------------------------
+[features]
+default = ["backend-glow"]
+backend-glow = ["eframe/glow"]
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "links",
+    "system_fonts",
+] }
+egui = "0.38.0"
+encoding_rs = "0.8"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+rfd = "0.15"
+# 仅用于把 egui 截图编码成 PNG（`--capture` 设计走查用）；关掉默认特性，只留 png。
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+# thin LTO + strip + 1 CGU：单文件、体积紧凑的桌面程序。
+lto = "thin"
+strip = true
+codegen-units = 1

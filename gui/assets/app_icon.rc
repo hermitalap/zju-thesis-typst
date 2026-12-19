@@ -1,0 +1,3 @@
+// 桌面图标资源：资源 ID 1（RT_GROUP_ICON 的常规 ID）。
+// 由 build.rs 调用 Windows SDK 的 rc.exe 编译成 .res 并链接进 exe。
+1 ICON "app_icon.ico"

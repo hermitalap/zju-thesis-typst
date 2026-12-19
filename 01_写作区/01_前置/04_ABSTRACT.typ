@@ -1,0 +1,11 @@
+#import "../../00_模板文件/lib.typ": *
+
+#zju-chapter-break()
+
+#heading(level: 1, numbering: none)[ABSTRACT]
+
+This document presents a demonstration manuscript for the writing and typesetting standards of a doctoral dissertation, intended to be replaced in place by the author's own material. The work combines a review of the applicable regulations with the preparation of worked examples. The manuscript follows the prescribed order of front matter, main chapters and back matter, and illustrates each requirement where it applies: heading levels, cross-references, equation numbering, footnotes and bibliographic description. Four aspects that are often handled inadequately, namely academic language, title formulation, abstract writing and introduction organisation, are addressed with contrasted examples and practical suggestions. Typical table layouts, including the three-line table, the table with merged header cells and the long table spanning several pages, are used to show how tables are captioned and placed within the text. The demonstration manuscript consists of three chapters covering the introduction, the three table templates and the discussion. All figures, equations and numerical values are format examples and do not correspond to a real study. The results show that following a unified set of writing and typesetting rules markedly reduces repeated layout work and inconsistencies in style, and keeps chapter structure, figure and table numbering as well as citations consistent throughout. The wording and layouts given here can be used directly when drafting and self-checking a dissertation; the author only needs to replace the demonstration content with his or her own research material before submission. An abstract should be self-contained and intelligible without the main text. It is normally organised as research objective, methods, results and conclusions; it should not read as a chapter-by-chapter outline ("Chapter 1 … Chapter 2 …"), nor repeat the preface, acknowledgements or literature review. Three to five keywords are usually sufficient; separate them with semicolons and list them in order of importance.
+
+#strong[Key words:] dissertation; writing standards; typesetting; figures and tables; references
+
+#zju-lists()

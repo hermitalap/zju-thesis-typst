@@ -1,0 +1,73 @@
+% ============================================================================
+% references.bib —— 演示用参考文献库
+% 6 条：中文 3（期刊/专著/学位论文，均 ≥4 作者或单作者）、英文 3（同上）。
+% 目的：触发 GB/T 7714 的 et-al 截断（>3 位作者 → 前三 + 等 / et al.），
+% 并覆盖顺序编码制的 [1]、[1,2]、[1-4] 三种引用形态。
+% 说明：条目主题限于「文献著录 / 论文写作 / 统计学报告规范」等通用题材，
+%       不涉及任何具体疾病或虚构研究结论，替换为真实文献时请整条替换。
+% ============================================================================
+
+@article{zh1,
+  author  = {陈立新 and 王海燕 and 刘晓峰 and 张敏 and 周建国},
+  title   = {医学论文中统计学报告规范的现状与改进建议},
+  journal = {中国科技期刊研究},
+  year    = {2024},
+  volume  = {35},
+  number  = {3},
+  pages   = {215--226},
+  langid  = {chinese}
+}
+
+@book{zh2,
+  author    = {赵明辉 and 孙丽娟 and 郑晓东 and 吴雪梅},
+  title     = {医学文献检索与学位论文写作},
+  publisher = {人民卫生出版社},
+  address   = {北京},
+  year      = {2025},
+  edition   = {2},
+  langid    = {chinese}
+}
+
+% 学位论文：Typst 0.15.1 的 BibLaTeX 解析器不把 school/institution 映射为 CSL 的
+% publisher，而本地 CSL 的学位论文出版项只读 publisher；故按学位授予单位补写
+% publisher（与 school 同值），[4] 才能著录为「杭州：浙江大学，2024.」。
+@phdthesis{zh3,
+  author    = {冯伟},
+  title     = {医学博士学位论文质量评价指标体系研究},
+  school    = {浙江大学},
+  publisher = {浙江大学},
+  address   = {杭州},
+  year      = {2024},
+  langid    = {chinese}
+}
+
+@article{en1,
+  author  = {Smith, John A. and Jones, Emily R. and Chen, Li and M{\"u}ller, Klaus and Tanaka, Hiroshi},
+  title   = {Reporting standards for statistical analyses in biomedical research: a systematic review},
+  journal = {Journal of Biomedical Informatics},
+  year    = {2023},
+  volume  = {29},
+  number  = {8},
+  pages   = {2015--2029},
+  langid  = {english}
+}
+
+@book{en2,
+  author    = {Lee, Sang-Hyun and Garcia, Maria and Okafor, Chidi and Novak, Petra},
+  title     = {Scientific Writing and Publishing in Medicine},
+  publisher = {Springer},
+  address   = {Berlin},
+  year      = {2024},
+  edition   = {3},
+  langid    = {english}
+}
+
+@phdthesis{en3,
+  author    = {Brown, Alice},
+  title     = {Quality Assessment of Doctoral Dissertations in Biomedical Sciences},
+  school    = {University of Oxford},
+  publisher = {University of Oxford},
+  address   = {Oxford},
+  year      = {2023},
+  langid    = {english}
+}
