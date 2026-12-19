@@ -37,7 +37,7 @@
 
 ### 1. 下载发行包
 
-前往 [Releases](../../releases) 下载 `zju-thesis-typst-v1.0.0-win-x64.zip`，解压至本地任意目录（支持中文路径）。
+前往 [Releases](../../releases) 下载 `zju-thesis-typst-v1.0.1-win-x64.zip`，解压至本地任意目录（支持中文路径）。
 
 ### 2. 安装基础环境
 

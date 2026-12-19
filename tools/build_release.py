@@ -4,7 +4,7 @@
 
 分发包顶层恰好六项：
 
-    00_模板文件/      纯 Typst 模板核心（*.typ、csl、assets、README）
+    00_模板文件/      纯 Typst 模板核心（*.typ、csl、assets、README、Agent-Docx-Export-SOP.md）
     01_写作区/        干净提交里的样例论文源（.typ、references.bib、图片）
     02_输出成品/      在 staging 包内现场编译的 博士论文.pdf、书脊.pdf
     浙大论文助手.exe  Rust GUI 发行版（须与 gui/target/release 及仓库根副本同哈希）
@@ -60,6 +60,9 @@ SPINE_REL = f"{TEMPLATE_ROOT}/spine.typ"
 SPINE_PDF_REL = f"{OUTPUT_ROOT}/书脊.pdf"
 MANIFEST_NAME = ".release_manifest.json"
 MANIFEST_REL = f"{TEMPLATE_ROOT}/{MANIFEST_NAME}"
+# 独立的可选 DOCX 审阅导出流程手册：正文必然出现 Pandoc/python-docx/Word 等工具名，
+# 不参与 PDF 排版管线，因此豁免面向 PDF 交付物的旧技术栈禁词扫描。
+SOP_REL = f"{TEMPLATE_ROOT}/Agent-Docx-Export-SOP.md"
 SCHEMA = "zju-release-manifest/1"
 TOP_LEVEL = (TEMPLATE_ROOT, WRITING_ROOT, OUTPUT_ROOT, EXE_NAME, GUIDE_NAME, MANUAL_NAME)
 
@@ -229,6 +232,8 @@ def select_sources(commit: str) -> list[str]:
 def scan_text_files(root: Path, files: list[str]) -> list[str]:
     hits: list[str] = []
     for rel in files:
+        if rel == SOP_REL:
+            continue
         if Path(rel).suffix.lower() not in TEXT_SUFFIXES:
             continue
         try:

@@ -63,6 +63,9 @@ SPINE_REL = f"{TEMPLATE_ROOT}/spine.typ"
 SPINE_PDF_REL = f"{OUTPUT_ROOT}/书脊.pdf"
 MANIFEST_NAME = ".release_manifest.json"
 MANIFEST_REL = f"{TEMPLATE_ROOT}/{MANIFEST_NAME}"
+# 独立可选 DOCX 审阅导出 SOP：豁免面向 PDF 交付物的旧技术栈禁词扫描
+# （manifest 中该文件的路径键同样从扫描文本中剔除）。
+SOP_REL = f"{TEMPLATE_ROOT}/Agent-Docx-Export-SOP.md"
 SCHEMA = "zju-release-manifest/1"
 TOP_LEVEL = (TEMPLATE_ROOT, WRITING_ROOT, OUTPUT_ROOT, EXE_NAME, GUIDE_NAME, MANUAL_NAME)
 GUI_EXE = ROOT / "gui" / "target" / "release" / "zju-thesis-assistant.exe"
@@ -390,8 +393,11 @@ def static_checks(rep: Report, pkg: Path) -> dict | None:
     # ── SAFE 文本禁词 ────────────────────────────────────────────────────
     text_hits: list[str] = []
     scan_list = disk + [MANIFEST_REL]
+    scanned = 0
     for rel in scan_list:
         p = pkg / rel
+        if rel == SOP_REL:
+            continue
         if not p.is_file() or Path(rel).suffix.lower() not in TEXT_SUFFIXES:
             continue
         try:
@@ -399,6 +405,9 @@ def static_checks(rep: Report, pkg: Path) -> dict | None:
         except OSError as exc:
             text_hits.append(f"{rel}: 不可读 {exc}")
             continue
+        scanned += 1
+        if rel == MANIFEST_REL:
+            text = text.replace(SOP_REL, "")
         for no, line in enumerate(text.splitlines(), 1):
             m = TOOL_TERMS.search(line)
             if m:
@@ -406,7 +415,7 @@ def static_checks(rep: Report, pkg: Path) -> dict | None:
     rep.add(
         "SAFE 模板/写作区/README 文本零 quarto/qmd/pandoc/python/docx/@preview/--watch/Word",
         not text_hits,
-        f"扫描 {sum(1 for r in scan_list if Path(r).suffix.lower() in TEXT_SUFFIXES)} 个文本文件，0 命中"
+        f"扫描 {scanned} 个文本文件（豁免 {SOP_REL}），0 命中"
         if not text_hits else "；".join(text_hits[:6]),
     )
 
